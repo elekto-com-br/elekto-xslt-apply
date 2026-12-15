@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Elekto.XsltApply</AssemblyName>
+    <RootNamespace>Elekto.XsltApply</RootNamespace>
+    <SelfContained>false</SelfContained>
+    <!-- Runs on a newer .NET runtime when .NET 10 is not installed -->
+    <RollForward>Major</RollForward>
+    <!-- The symbols go inside the assembly, so a stack trace names the lines with no .pdb to ship -->
+    <DebugType>embedded</DebugType>
+
+    <!-- .NET tool -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>elekto-xslt-apply</ToolCommandName>
+
+    <!-- Package identity -->
+    <PackageId>Elekto.XsltApply</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Elekto Produtos Financeiros</Authors>
+    <Company>Elekto Produtos Financeiros</Company>
+    <Copyright>Copyright © 2012-2026 Elekto Produtos Financeiros</Copyright>
+
+    <!-- Package description and discoverability -->
+    <Description>
+      Applies XSLT transforms to XML configuration files in place, by naming convention: under the directories given,
+      each NAME.CONFIG.xslt transforms the file NAME beside it. Keeps the blank lines of the original file, adds a small
+      extension for repeated blocks (my:replaceWith and my:replace), and can then delete the .xslt files, keeping those
+      that a mask names. Made to turn a source tree into the configuration of one customer or environment before a build.
+    </Description>
+    <PackageTags>xslt;xml;configuration;transform;config-transform;build;dotnet-tool</PackageTags>
+
+    <!-- Source and license -->
+    <PackageProjectUrl>https://github.com/elekto-com-br/elekto-xslt-apply</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/elekto-com-br/elekto-xslt-apply</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <!-- README and icon shown on nuget.org -->
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>elekto_logo_sq.300x300.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Elekto.XsltApply.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\assets\elekto_logo_sq.300x300.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

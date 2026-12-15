@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build & Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The tool runs in Windows and in Linux builds, and the file system differs: separators, case, enumeration order
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+
+    steps:
+      # Actions are pinned by commit, with the release in a comment; Dependabot proposes new ones
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      # Locked mode restores exactly the packages in the packages.lock.json files, or fails
+      - name: Restore
+        shell: bash
+        run: dotnet restore --locked-mode
+
+      - name: Build
+        shell: bash
+        run: dotnet build --no-restore -c Release
+
+      - name: Test
+        shell: bash
+        run: dotnet test --no-build -c Release --logger "console;verbosity=normal"
+
+      # The publish workflow packs and checks the package with these same two steps. Doing it here
+      # as well finds a broken package on the pull request rather than at release time.
+      - name: Pack
+        if: runner.os == 'Linux'
+        shell: bash
+        run: dotnet pack src/Elekto.XsltApply.csproj --no-build -c Release -o ./dist
+
+      - name: Verify the package
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash .github/scripts/verify-package.sh ./dist

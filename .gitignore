@@ -1,0 +1,22 @@
+# Build
+bin/
+obj/
+publish/
+dist/
+nupkg/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# Logs and coverage
+*.log
+coverage*/
+TestResults/
+
+# Claude Code
+.claude/settings.local.json
